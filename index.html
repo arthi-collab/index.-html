@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>OOPs MCQ Quiz - Tamil Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+        }
+        .question-box {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #007bff;
+            border-radius: 5px;
+        }
+        .summary {
+            margin-top: 10px;
+            background: #e9f7ef;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            display: none;
+        }
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+        .wrong {
+            color: red;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>OOPs MCQ Quiz with Tamil Summary</h1>
+
+<form id="quizForm">
+
+    <!-- Question 1 -->
+    <div class="question-box">
+        <p><strong>Q1:</strong> Which concept allows using the same function name with different implementations?</p>
+        <label><input type="radio" name="q1" value="A"> Inheritance</label><br>
+        <label><input type="radio" name="q1" value="B"> Encapsulation</label><br>
+        <label><input type="radio" name="q1" value="C"> <strong>Polymorphism</strong></label><br>
+        <label><input type="radio" name="q1" value="D"> Abstraction</label>
+        <div class="summary" id="summary1">Polymorphism (பல்வேறு வடிவங்கள்) என்பது ஒரே function பெயரை, பல விதமான செயல்பாடுகளுக்காக பயன்படுத்தும் OOPs அம்சம் ஆகும்.</div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-box">
+        <p><strong>Q2:</strong> Which OOPs principle binds data and code together?</p>
+        <label><input type="radio" name="q2" value="A"> Inheritance</label><br>
+        <label><input type="radio" name="q2" value="B"> Polymorphism</label><br>
+        <label><input type="radio" name="q2" value="C"> <strong>Encapsulation</strong></label><br>
+        <label><input type="radio" name="q2" value="D"> Abstraction</label>
+        <div class="summary" id="summary2">Encapsulation (மூடல்) என்பது data மற்றும் அதனுடன் தொடர்புடைய function-ஐ ஒரே class-இல் இணைப்பது.</div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-box">
+        <p><strong>Q3:</strong> What is used to hide internal details and show only necessary features?</p>
+        <label><input type="radio" name="q3" value="A"> Inheritance</label><br>
+        <label><input type="radio" name="q3" value="B"> <strong>Abstraction</strong></label><br>
+        <label><input type="radio" name="q3" value="C"> Encapsulation</label><br>
+        <label><input type="radio" name="q3" value="D"> Polymorphism</label>
+        <div class="summary" id="summary3">Abstraction என்பது தேவையான தகவல்களை மட்டும் வெளியே காட்டி, உள்நிலையை மறைப்பது.</div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-box">
+        <p><strong>Q4:</strong> Which feature allows a class to use properties of another class?</p>
+        <label><input type="radio" name="q4" value="A"> <strong>Inheritance</strong></label><br>
+        <label><input type="radio" name="q4" value="B"> Encapsulation</label><br>
+        <label><input type="radio" name="q4" value="C"> Abstraction</label><br>
+        <label><input type="radio" name="q4" value="D"> Composition</label>
+        <div class="summary" id="summary4">Inheritance (மரபியல்) என்பது ஒரு class மற்றொரு class-இன் தன்மைகளை பெறும் தன்மை.</div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-box">
+        <p><strong>Q5:</strong> Which keyword is used to create an object in most OOP languages?</p>
+        <label><input type="radio" name="q5" value="A"> class</label><br>
+        <label><input type="radio" name="q5" value="B"> define</label><br>
+        <label><input type="radio" name="q5" value="C"> include</label><br>
+        <label><input type="radio" name="q5" value="D"> <strong>new</strong></label>
+        <div class="summary" id="summary5">`new` என்பது ஒரு object-ஐ உருவாக்கும் முக்கியமான OOP keyword ஆகும்.</div>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+<script>
+    const correctAnswers = {
+        q1: "C",
+        q2: "C",
+        q3: "B",
+        q4: "A",
+        q5: "D"
+    };
+
+    function submitQuiz() {
+        let score = 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const questionName = "q" + i;
+            const summary = document.getElementById("summary" + i);
+            const options = document.getElementsByName(questionName);
+            let answered = false;
+
+            for (let option of options) {
+                if (option.checked) {
+                    answered = true;
+                    if (option.value === correctAnswers[questionName]) {
+                        option.parentElement.innerHTML += ' <span class="correct">✅ Correct</span>';
+                        score++;
+                    } else {
+                        option.parentElement.innerHTML += ' <span class="wrong">❌ Wrong</span>';
+                    }
+                }
+            }
+
+            if (answered) {
+                summary.style.display = 'block';
+            }
+        }
+
+        alert("You scored " + score + " out of 5!");
+    }
+</script>
+
+</body>
+</html>
